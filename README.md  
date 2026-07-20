@@ -1,0 +1,22 @@
+# Python通用日志工具封装
+## 项目介绍
+基于Python内置logging库，通过ini配置文件统一管理日志规则，封装工具函数简化调用，支持控制台+本地文件双输出。
+## 特性
+1. pathlib自动解析绝对路径，不会出现配置文件找不到的问题
+2. 单例模式缓存日志实例，避免重复加载配置、日志重复打印
+3. 兼容Python3全版本，移除fileConfig不兼容的encoding入参
+4. 支持完整5级日志分级：DEBUG/INFO/WARNING/ERROR/CRITICAL，格式化包含文件名、函数、行号，方便定位报错
+5. 日志格式化包含文件名、函数、行号，方便定位报错
+
+
+## 使用步骤
+1. 导入工具函数
+from common.log_util import get_logger
+2. 获取日志对象
+logger = get_logger()
+3. 打印日志
+logger.info("测试日志")
+
+## 注意事项
+1. config/log_conf.ini 内禁止写入中文，防止编码报错
+2. 配置文件路径写错会抛出KeyError，检查文件层级、文件名拼写
