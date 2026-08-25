@@ -7,7 +7,7 @@
 3. 兼容Python3全版本，移除fileConfig不兼容的encoding入参
 4. 支持完整5级日志分级：DEBUG/INFO/WARNING/ERROR/CRITICAL，格式化包含文件名、函数、行号，方便定位报错
 5. 日志格式化包含文件名、函数、行号，方便定位报错
-
+6. 日志文件自动轮转：基于 `RotatingFileHandler`，单文件达到 5MB 后自动切分，最多保留 5 个备份，滚动覆盖防止磁盘爆满
 
 ## 使用步骤
 1. 导入工具函数
@@ -20,3 +20,11 @@ logger.info("测试日志")
 ## 注意事项
 1. config/log_conf.ini 内禁止写入中文，防止编码报错
 2. 配置文件路径写错会抛出KeyError，检查文件层级、文件名拼写
+3. 当 logs/run.log 达到 5MB 时，自动切分为备份文件，保留最近 5 个：
+logs/
+├── run.log          # 当前正在写入
+├── run.log.1        # 最近一次轮转
+├── run.log.2
+├── run.log.3
+├── run.log.4
+└── run.log.5        # 最早备份
